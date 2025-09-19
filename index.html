@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>微软Rewards肯德基消费券监控脚本</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .feature {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .steps {
+            counter-reset: step-counter;
+        }
+
+        .step {
+            counter-increment: step-counter;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            position: relative;
+        }
+
+        .step::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: -15px;
+            top: 20px;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .step h4 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .warning h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: #718096;
+        }
+
+        .btn-secondary:hover {
+            background: #4a5568;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍗 微软Rewards监控脚本</h1>
+            <p>自动监控肯德基消费券库存，智能兑换助手</p>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">⏰</div>
+                <h3>定时监控</h3>
+                <p>每30分钟自动检查库存状态，24小时不间断监控</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎯</div>
+                <h3>智能兑换</h3>
+                <p>检测到库存恢复时自动触发兑换，抢购成功率更高</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔄</div>
+                <h3>重试机制</h3>
+                <p>内置智能重试和错误处理，确保稳定运行</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📊</div>
+                <h3>详细日志</h3>
+                <p>完整的运行日志和截图记录，操作过程可追溯</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🚀 快速开始</h2>
+            <div class="steps">
+                <div class="step">
+                    <h4>安装依赖</h4>
+                    <p>确保已安装Node.js，然后运行以下命令安装项目依赖：</p>
+                    <div class="code-block">npm install</div>
+                </div>
+                <div class="step">
+                    <h4>配置账户</h4>
+                    <p>运行设置向导，输入您的微软账户信息：</p>
+                    <div class="code-block">node scripts/setup.js</div>
+                </div>
+                <div class="step">
+                    <h4>启动监控</h4>
+                    <p>启动自动监控程序：</p>
+                    <div class="code-block">npm start</div>
+                    <p>或者在Windows上直接双击运行：</p>
+                    <div class="code-block">scripts/start.bat</div>
+                </div>
+                <div class="step">
+                    <h4>查看日志</h4>
+                    <p>监控运行状态和结果将记录在日志文件中：</p>
+                    <div class="code-block">logs/rewards-monitor.log</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>⚙️ 主要功能</h2>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin: 10px 0; padding: 10px; background: #f8f9fa; border-radius: 5px;">
+                    ✅ <strong>自动登录</strong> - 维持微软账户登录状态
+                </li>
+                <li style="margin: 10px 0; padding: 10px; background: #f8f9fa; border-radius: 5px;">
+                    ✅ <strong>库存监控</strong> - 实时检测肯德基消费券库存
+                </li>
+                <li style="margin: 10px 0; padding: 10px; background: #f8f9fa; border-radius: 5px;">
+                    ✅ <strong>自动兑换</strong> - 库存恢复时立即尝试兑换
+                </li>
+                <li style="margin: 10px 0; padding: 10px; background: #f8f9fa; border-radius: 5px;">
+                    ✅ <strong>错误处理</strong> - 智能重试和异常恢复
+                </li>
+                <li style="margin: 10px 0; padding: 10px; background: #f8f9fa; border-radius: 5px;">
+                    ✅ <strong>日志记录</strong> - 详细的操作日志和截图
+                </li>
+                <li style="margin: 10px 0; padding: 10px; background: #f8f9fa; border-radius: 5px;">
+                    ✅ <strong>打包部署</strong> - 支持打包成可执行文件
+                </li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>🛠️ 项目结构</h2>
+            <div class="code-block">
+microsoft-rewards-monitor/
+├── src/
+│   ├── config/           # 配置管理
+│   ├── monitor/          # 核心监控模块
+│   ├── utils/            # 工具函数
+│   └── index.js          # 程序入口
+├── scripts/              # 辅助脚本
+├── logs/                 # 日志文件
+├── screenshots/          # 截图文件
+└── README.md             # 详细说明
+            </div>
+        </div>
+
+        <div class="warning">
+            <h4>⚠️ 重要提醒</h4>
+            <ul>
+                <li>本脚本仅供学习和研究目的使用</li>
+                <li>请遵守微软Rewards的使用条款和相关法律法规</li>
+                <li>建议合理设置监控频率，避免对服务器造成过大压力</li>
+                <li>首次使用可能需要手动处理登录验证</li>
+                <li>请妥善保管您的账户信息，不要在公共环境中使用</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin: 40px 0;">
+            <a href="#" class="btn" onclick="alert('请在终端中运行: npm start')">开始监控</a>
+            <a href="#" class="btn btn-secondary" onclick="alert('请在终端中运行: node scripts/test.js')">运行测试</a>
+        </div>
+
+        <div class="footer">
+            <p>© 2024 Microsoft Rewards Monitor | 基于 Node.js + Puppeteer 开发</p>
+            <p>如有问题请查看 README.md 或提交 Issue</p>
+        </div>
+    </div>
+
+    <script>
+        // 添加一些交互效果
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card, .feature');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
